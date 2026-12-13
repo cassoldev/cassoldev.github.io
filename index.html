@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cassoldev — páginas no ar</title>
+<meta name="description" content="Índice das páginas que cassoldev publica no GitHub Pages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --grama:#0F3D2E;      /* fundo: campo */
+  --giz:#EEF2EA;        /* texto: linha de giz */
+  --giz-2:#9DB5A8;      /* texto secundário */
+  --linha:#2B5B48;
+  --pad:clamp(16px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0}
+body{
+  background:var(--grama);color:var(--giz);
+  font-family:"Archivo",system-ui,sans-serif;font-stretch:100%;
+  line-height:1.5;min-height:100vh;display:flex;flex-direction:column;
+}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #F2C230;outline-offset:-3px}
+
+header{padding:var(--pad) var(--pad) clamp(24px,5vw,64px)}
+h1{
+  font-weight:900;font-stretch:125%;letter-spacing:-.04em;line-height:.85;
+  font-size:clamp(3rem,15.5vw,13rem);
+  /* uma única entrada na carga: a palavra sobe do chão */
+  animation:sobe .7s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes sobe{from{transform:translateY(.25em);opacity:0}}
+header p{margin-top:clamp(16px,2.5vw,32px);color:var(--giz-2);max-width:46ch;font-size:1.125rem}
+
+main{flex:1;border-top:2px solid var(--giz)}
+ul{list-style:none;padding:0}
+li{border-bottom:1px solid var(--linha)}
+.pg{
+  --cor:#F2C230;
+  display:grid;grid-template-columns:minmax(0,3fr) minmax(0,3fr) auto;gap:8px 32px;align-items:baseline;
+  padding:clamp(18px,2.6vw,32px) var(--pad);
+  transition:background .15s,color .15s;
+}
+.pg:hover,.pg:focus-visible{background:var(--cor);color:var(--grama)}
+.pg h2{
+  font-weight:800;font-stretch:112%;letter-spacing:-.025em;line-height:1;
+  font-size:clamp(1.75rem,4.6vw,3.75rem);overflow-wrap:anywhere;
+}
+.pg .desc{color:var(--giz-2);max-width:52ch}
+.pg:hover .desc,.pg:focus-visible .desc{color:var(--grama)}
+.pg .meta{text-align:right;font-size:.9375rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pg .meta span{display:block;color:var(--giz-2)}
+.pg:hover .meta span,.pg:focus-visible .meta span{color:var(--grama)}
+.pg .url{grid-column:1/-1;font-size:.875rem;color:var(--giz-2);overflow-wrap:anywhere}
+.pg:hover .url,.pg:focus-visible .url{color:var(--grama)}
+
+footer{padding:24px var(--pad);color:var(--giz-2);font-size:.9375rem}
+footer a{text-decoration:underline;text-underline-offset:3px}
+footer a:hover{color:var(--giz)}
+
+@media(max-width:720px){
+  .pg{grid-template-columns:1fr}
+  .pg .meta{text-align:left}
+  .pg .meta span{display:inline;margin-right:12px}
+}
+@media(prefers-reduced-motion:reduce){h1{animation:none}.pg{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>cassoldev</h1>
+  <p>Todas as páginas que publico no GitHub Pages: jogos, ferramentas e testes. Toque numa linha para abrir.</p>
+</header>
+
+<main>
+  <ul id="lista"></ul>
+</main>
+
+<footer>
+  Lista montada em 13/12/2026. Repositórios em <a href="https://github.com/cassoldev">github.com/cassoldev</a>.
+</footer>
+
+<script>
+// Para adicionar uma página: nova linha aqui. Sem descrição? deixe vazio.
+const paginas = [
+  {nome:"ZaiFut",       cor:"#3FA96B", desc:"Futebol de botão online, com torneio, bot e personalização de time.", lang:"JavaScript", data:"2026-12-13"},
+  {nome:"Zainuca",      cor:"#5BA7E0", desc:"",                                                                    lang:"JavaScript", data:"2026-12-07"},
+  {nome:"CarteadoZai",  cor:"#E4533A", desc:"Hub de jogos de carta para os amigos da Zai.",                         lang:"JavaScript", data:"2026-12-06"},
+  {nome:"anime-picker", cor:"#F2C230", desc:"Sorteia animes aleatórios para você assistir.",                        lang:"Vue",        data:"2026-12-02"},
+];
+const fmt = d => new Date(d+"T12:00").toLocaleDateString("pt-BR",{day:"numeric",month:"short",year:"numeric"});
+document.getElementById("lista").innerHTML = paginas.map(p=>{
+  const url = `https://cassoldev.github.io/${p.nome}/`;
+  return `<li><a class="pg" href="${url}" style="--cor:${p.cor}">
+    <h2>${p.nome}</h2>
+    <p class="desc">${p.desc||"Sem descrição ainda."}</p>
+    <p class="meta"><span>${p.lang}</span><span>Atualizada em ${fmt(p.data)}</span></p>
+    <p class="url">${url.replace("https://","")}</p>
+  </a></li>`;
+}).join("");
+</script>
+</body>
+</html>
