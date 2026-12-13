@@ -3,77 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>cassoldev — páginas no ar</title>
-<meta name="description" content="Índice das páginas que cassoldev publica no GitHub Pages.">
+<title>cassoldev — jogos e ferramentas</title>
+<meta name="description" content="Índice dos jogos e ferramentas online do cassoldev.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --grama:#F2F2EE;      /* fundo */
-  --giz:#15171C;        /* texto */
-  --giz-2:#5E636E;      /* texto secundário */
-  --linha:#D5D6D2;
-  --azul:#1F3BFF;       /* destaque único */
-  --pad:clamp(16px,4vw,56px);
+  --papel:#FFFFFF;
+  --tinta:#111111;
+  --pad:clamp(16px,4vw,48px);
 }
 *{box-sizing:border-box;margin:0}
 body{
-  background:var(--grama);color:var(--giz);
-  font-family:"Archivo",system-ui,sans-serif;
-  line-height:1.5;min-height:100vh;display:flex;flex-direction:column;
+  background:var(--papel);color:var(--tinta);
+  font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:500;
+  font-size:1.125rem;line-height:1.45;
+  padding:var(--pad);max-width:1200px;margin:0 auto;
 }
 a{color:inherit;text-decoration:none}
-:focus-visible{outline:3px solid var(--azul);outline-offset:-3px}
+:focus-visible{outline:4px solid var(--tinta);outline-offset:4px}
 
-header{padding:var(--pad) var(--pad) clamp(24px,5vw,64px)}
-h1{
-  font-weight:900;letter-spacing:-.05em;line-height:.85;
-  font-size:clamp(3rem,16vw,12rem);
-  /* uma única entrada na carga: a palavra sobe do chão */
-  animation:sobe .7s cubic-bezier(.2,.8,.2,1) both;
-}
-@keyframes sobe{from{transform:translateY(.25em);opacity:0}}
-header p{margin-top:clamp(16px,2.5vw,32px);color:var(--giz-2);max-width:46ch;font-size:1.125rem}
+header{margin-bottom:clamp(24px,4vw,48px)}
+h1{font-weight:800;font-size:clamp(2.5rem,8vw,5.5rem);line-height:1;letter-spacing:-.03em}
+header p{margin-top:12px;font-size:1.25rem;max-width:40ch}
 
-main{flex:1;border-top:2px solid var(--giz)}
-ul{list-style:none;padding:0}
-li{border-bottom:1px solid var(--linha)}
-.pg{
-  --cor:var(--azul);
-  display:grid;grid-template-columns:minmax(0,3fr) minmax(0,3fr) auto;gap:8px 32px;align-items:baseline;
-  padding:clamp(18px,2.6vw,32px) var(--pad);
-  transition:background .15s,color .15s;
+ul{list-style:none;padding:0;display:grid;gap:clamp(16px,2.5vw,28px);
+   grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.jogo{
+  display:flex;flex-direction:column;gap:12px;height:100%;
+  background:var(--cor);border:3px solid var(--tinta);border-radius:20px;
+  box-shadow:6px 6px 0 var(--tinta);padding:24px;
+  transition:transform .12s,box-shadow .12s;
 }
-.pg:hover,.pg:focus-visible{background:var(--cor);color:#fff}
-.pg h2{
-  font-weight:800;letter-spacing:-.03em;line-height:1;
-  font-size:clamp(1.75rem,4.6vw,3.75rem);overflow-wrap:anywhere;
+.jogo:hover,.jogo:focus-visible{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--tinta)}
+.jogo:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--tinta)}
+.jogo svg{width:88px;height:88px;margin-bottom:8px}
+.jogo h2{font-weight:800;font-size:clamp(1.75rem,3.2vw,2.25rem);line-height:1.05;letter-spacing:-.02em;overflow-wrap:anywhere}
+.jogo p{flex:1}
+.jogo .abrir{
+  align-self:flex-start;font-weight:800;
+  background:var(--tinta);color:#fff;border-radius:999px;padding:8px 20px;
 }
-.pg .desc{color:var(--giz-2);max-width:52ch}
-.pg:hover .desc,.pg:focus-visible .desc{color:#E4E8FF}
-.pg .meta{text-align:right;font-size:.9375rem;white-space:nowrap;font-variant-numeric:tabular-nums}
-.pg .meta span{display:block;color:var(--giz-2)}
-.pg:hover .meta span,.pg:focus-visible .meta span{color:#E4E8FF}
-.pg .url{grid-column:1/-1;font-size:.875rem;color:var(--giz-2);overflow-wrap:anywhere}
-.pg:hover .url,.pg:focus-visible .url{color:#E4E8FF}
 
-footer{padding:24px var(--pad);color:var(--giz-2);font-size:.9375rem}
-footer a{text-decoration:underline;text-underline-offset:3px}
-footer a:hover{color:var(--giz)}
+footer{margin-top:clamp(32px,5vw,56px);font-size:1rem}
+footer a{text-decoration:underline;text-underline-offset:3px;font-weight:800}
 
-@media(max-width:720px){
-  .pg{grid-template-columns:1fr}
-  .pg .meta{text-align:left}
-  .pg .meta span{display:inline;margin-right:12px}
-}
-@media(prefers-reduced-motion:reduce){h1{animation:none}.pg{transition:none}}
+@media(prefers-reduced-motion:reduce){.jogo{transition:none}}
 </style>
 </head>
 <body>
 <header>
   <h1>cassoldev</h1>
-  <p>Todas as páginas que publico: jogos e ferramentas. Toque numa linha para abrir.</p>
+  <p>Jogos e ferramentas online. Escolha um e abra.</p>
 </header>
 
 <main>
@@ -81,26 +63,38 @@ footer a:hover{color:var(--giz)}
 </main>
 
 <footer>
-  Lista montada em 13/12/2026. Repositórios em <a href="https://github.com/cassoldev">github.com/cassoldev</a>.
+  Código no <a href="https://github.com/cassoldev">GitHub</a>.
 </footer>
 
 <script>
-// Para adicionar uma página: nova linha aqui. Sem descrição? deixe vazio.
-const paginas = [
-  {nome:"ZaiFut",       desc:"Futebol de botão online, com torneio, bot e personalização de time.", lang:"JavaScript", data:"2026-12-13"},
-  {nome:"Zainuca",      desc:"Sinuca online.",                                                       lang:"JavaScript", data:"2026-12-07"},
-  {nome:"CarteadoZai",  desc:"Hub de jogos de carta para os amigos da Zai.",                         lang:"JavaScript", data:"2026-12-06"},
-  {nome:"Forest-Mon",    url:"https://forest-mon.onrender.com/", desc:"Forest Shuffle com tema Pokémon, multiplayer no navegador para 2 a 5 jogadores.", lang:"JavaScript", data:"2026-12-02"},
-  {nome:"anime-picker", desc:"Sorteia animes aleatórios para você assistir.",                        lang:"Vue",        data:"2026-12-02"},
+// Para adicionar: nova linha aqui. "url" só quando não for cassoldev.github.io/<nome>/.
+const S='stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+const icones={
+  // disco de futebol de botão
+  zaifut:`<svg viewBox="0 0 88 88" ${S} fill="none" aria-hidden="true"><circle cx="44" cy="44" r="38" fill="#fff"/><circle cx="44" cy="44" r="24"/><circle cx="44" cy="44" r="8" fill="#111"/></svg>`,
+  // bola 8
+  zainuca:`<svg viewBox="0 0 88 88" ${S} aria-hidden="true"><circle cx="44" cy="44" r="38" fill="#111"/><circle cx="44" cy="44" r="18" fill="#fff" stroke="none"/><text x="44" y="52" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="24" fill="#111" stroke="none">8</text></svg>`,
+  // carta
+  carteado:`<svg viewBox="0 0 88 88" ${S} aria-hidden="true"><rect x="22" y="8" width="48" height="72" rx="8" fill="#fff" transform="rotate(8 46 44)"/><path d="M46 60C30 49 32 36 40 36c4 0 6 3 6 5 0 -2 2 -5 6 -5 8 0 10 13 -6 24z" fill="#111" stroke="none" transform="rotate(8 46 44)"/></svg>`,
+  // pokébola
+  forestmon:`<svg viewBox="0 0 88 88" ${S} aria-hidden="true"><circle cx="44" cy="44" r="38" fill="#fff"/><path d="M6 44a38 38 0 0 1 76 0z" fill="#E8352B"/><path d="M6 44h76"/><circle cx="44" cy="44" r="10" fill="#fff"/></svg>`,
+  // dado
+  anime:`<svg viewBox="0 0 88 88" ${S} aria-hidden="true"><rect x="10" y="10" width="68" height="68" rx="14" fill="#fff"/><g fill="#111" stroke="none"><circle cx="30" cy="30" r="6"/><circle cx="58" cy="30" r="6"/><circle cx="44" cy="44" r="6"/><circle cx="30" cy="58" r="6"/><circle cx="58" cy="58" r="6"/></g></svg>`,
+};
+const jogos=[
+  {nome:"ZaiFut",       icone:"zaifut",    cor:"#6FE0A1", desc:"Futebol de botão online, com torneio, bot e personalização de time."},
+  {nome:"Zainuca",      icone:"zainuca",   cor:"#6EC8FF", desc:"Sinuca online."},
+  {nome:"CarteadoZai",  icone:"carteado",  cor:"#FF8A7A", desc:"Hub de jogos de carta para os amigos da Zai."},
+  {nome:"Forest-Mon",   icone:"forestmon", cor:"#FFD84D", desc:"Forest Shuffle redesign com tema Pokémon, online até 10 jogadores.", url:"https://forest-mon.onrender.com/"},
+  {nome:"anime-picker", icone:"anime",     cor:"#FFB3D1", desc:"Sorteia animes aleatórios para você assistir."},
 ];
-const fmt = d => new Date(d+"T12:00").toLocaleDateString("pt-BR",{day:"numeric",month:"short",year:"numeric"});
-document.getElementById("lista").innerHTML = paginas.map(p=>{
-  const url = p.url || `https://cassoldev.github.io/${p.nome}/`;
-  return `<li><a class="pg" href="${url}" style="--cor:${p.cor}">
-    <h2>${p.nome}</h2>
-    <p class="desc">${p.desc||"Sem descrição ainda."}</p>
-    <p class="meta"><span>${p.lang}</span><span>Atualizada em ${fmt(p.data)}</span></p>
-    <p class="url">${url.replace("https://","")}</p>
+document.getElementById("lista").innerHTML=jogos.map(j=>{
+  const url=j.url||`https://cassoldev.github.io/${j.nome}/`;
+  return `<li><a class="jogo" href="${url}" style="--cor:${j.cor}">
+    ${icones[j.icone]}
+    <h2>${j.nome}</h2>
+    <p>${j.desc}</p>
+    <span class="abrir">Abrir</span>
   </a></li>`;
 }).join("");
 </script>
