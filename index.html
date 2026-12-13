@@ -78,6 +78,8 @@ const icones={
   carteado:`<svg viewBox="0 0 88 88" ${S} aria-hidden="true"><rect x="22" y="8" width="48" height="72" rx="8" fill="#fff" transform="rotate(8 46 44)"/><path d="M46 60C30 49 32 36 40 36c4 0 6 3 6 5 0 -2 2 -5 6 -5 8 0 10 13 -6 24z" fill="#111" stroke="none" transform="rotate(8 46 44)"/></svg>`,
   // pokébola
   forestmon:`<svg viewBox="0 0 88 88" ${S} aria-hidden="true"><circle cx="44" cy="44" r="38" fill="#fff"/><path d="M6 44a38 38 0 0 1 76 0z" fill="#E8352B"/><path d="M6 44h76"/><circle cx="44" cy="44" r="10" fill="#fff"/></svg>`,
+  // monstrinho
+  freak:`<svg viewBox="0 0 88 88" ${S} aria-hidden="true"><path d="M14 70V44C14 24 28 12 44 12s30 12 30 32v26l-10-8-10 8-10-8-10 8z" fill="#fff"/><circle cx="34" cy="42" r="6" fill="#111" stroke="none"/><circle cx="54" cy="42" r="6" fill="#111" stroke="none"/><path d="M34 56q10 6 20 0"/></svg>`,
   // dado
   anime:`<svg viewBox="0 0 88 88" ${S} aria-hidden="true"><rect x="10" y="10" width="68" height="68" rx="14" fill="#fff"/><g fill="#111" stroke="none"><circle cx="30" cy="30" r="6"/><circle cx="58" cy="30" r="6"/><circle cx="44" cy="44" r="6"/><circle cx="30" cy="58" r="6"/><circle cx="58" cy="58" r="6"/></g></svg>`,
 };
@@ -86,6 +88,7 @@ const jogos=[
   {nome:"Zainuca",      icone:"zainuca",   cor:"#6EC8FF", desc:"Sinuca online."},
   {nome:"CarteadoZai",  icone:"carteado",  cor:"#FF8A7A", desc:"Hub de jogos de carta para os amigos da Zai."},
   {nome:"Forest-Mon",   icone:"forestmon", cor:"#FFD84D", desc:"Forest Shuffle redesign com tema Pokémon, online até 10 jogadores.", url:"https://forest-mon.onrender.com/"},
+  {nome:"Freak-Forge",   icone:"freak",     cor:"#FFA94D", desc:"Monte monstros e veja eles lutarem sozinhos. Multiplayer com sala de 4 letras."},
   {nome:"anime-picker", icone:"anime",     cor:"#FFB3D1", desc:"Sorteia animes aleatórios para você assistir."},
 ];
 document.getElementById("lista").innerHTML=jogos.map(j=>{
